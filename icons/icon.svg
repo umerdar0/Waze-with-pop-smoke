@@ -1,27 +1,65 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#16241c"/>
-      <stop offset="1" stop-color="#0a0d11"/>
+      <stop offset="0" stop-color="#182a20"/>
+      <stop offset="1" stop-color="#080b0e"/>
     </linearGradient>
-    <linearGradient id="arrow" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#5cf29a"/>
-      <stop offset="1" stop-color="#22b862"/>
+    <linearGradient id="fig" gradientUnits="userSpaceOnUse" x1="0" y1="90" x2="0" y2="420">
+      <stop offset="0" stop-color="#2a3d54"/>
+      <stop offset="1" stop-color="#0a121c"/>
     </linearGradient>
+    <clipPath id="roundClip">
+      <rect width="512" height="512" rx="112"/>
+    </clipPath>
   </defs>
 
-  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <g clip-path="url(#roundClip)">
+    <rect width="512" height="512" fill="url(#bg)"/>
 
-  <!-- smoke wisps -->
-  <g fill="none" stroke="#c9d6de" stroke-width="14" stroke-linecap="round" opacity="0.55">
-    <path d="M 300 300 C 340 280, 330 240, 360 220 C 390 200, 380 160, 410 140" />
-  </g>
-  <g fill="none" stroke="#ff8a5c" stroke-width="10" stroke-linecap="round" opacity="0.75">
-    <path d="M 296 316 C 332 300, 322 262, 350 244 C 378 226, 366 190, 394 172" />
-  </g>
+    <!-- faint street grid, map backdrop -->
+    <g stroke="#2c4636" stroke-width="3" opacity="0.5">
+      <line x1="0" y1="110" x2="512" y2="95"/>
+      <line x1="0" y1="380" x2="512" y2="400"/>
+      <line x1="120" y1="0" x2="100" y2="512"/>
+      <line x1="370" y1="0" x2="400" y2="512"/>
+    </g>
 
-  <!-- navigation arrow (compass cursor) -->
-  <g transform="translate(256,268) rotate(-20)">
-    <path d="M 0 -128 L 78 96 L 0 46 L -78 96 Z" fill="url(#arrow)" stroke="#0a0d11" stroke-width="8" stroke-linejoin="round"/>
+    <!-- winding route line with destination pin -->
+    <path d="M -20 460 C 70 415, 45 345, 125 310 C 200 278, 230 200, 330 165 C 375 150, 385 105, 420 80"
+          fill="none" stroke="#37e07a" stroke-width="10" stroke-linecap="round" opacity="0.9"/>
+    <circle cx="420" cy="80" r="8" fill="#37e07a"/>
+    <path d="M 420 50 C 436 50, 449 63, 449 79 C 449 97, 420 126, 420 126 C 420 126, 391 97, 391 79 C 391 63, 404 50, 420 50 Z"
+          fill="none" stroke="#37e07a" stroke-width="7" opacity="0.85"/>
+
+    <!-- smoke wisps -->
+    <g fill="none" stroke="#c9d6de" stroke-width="15" stroke-linecap="round" opacity="0.5">
+      <path d="M 305 268 C 345 244, 336 202, 368 178 C 400 154, 392 112, 424 88"/>
+    </g>
+    <g fill="none" stroke="#ff8a5c" stroke-width="10" stroke-linecap="round" opacity="0.7">
+      <path d="M 297 284 C 335 262, 328 222, 358 200 C 388 178, 380 138, 410 116"/>
+    </g>
+
+    <!-- generic silhouette bust, side profile facing right (single continuous outline) -->
+    <g transform="translate(45,95)">
+      <path d="M 80 10
+               C 140 0, 180 15, 195 50
+               C 205 65, 210 78, 215 85
+               C 235 90, 248 100, 250 112
+               C 246 126, 234 136, 222 142
+               C 212 152, 204 160, 196 168
+               C 182 176, 168 180, 160 180
+               C 150 190, 145 205, 145 225
+               C 175 238, 218 252, 245 290
+               L 260 420
+               L -40 420
+               L -40 300
+               C -30 260, 0 225, 40 205
+               L 55 140
+               C 50 100, 55 60, 80 25
+               Z"
+            fill="url(#fig)"/>
+    </g>
+
+    <rect width="512" height="512" fill="none"/>
   </g>
 </svg>
