@@ -24,6 +24,7 @@ const state = {
   simIdx: 0,
   watchId: null,
   lastKnownPos: null,
+  wakeLock: null,
 };
 
 const els = {
@@ -47,6 +48,7 @@ const els = {
   navRemaining: document.getElementById("nav-remaining"),
   muteBtn: document.getElementById("mute-btn"),
   stopNavBtn: document.getElementById("stop-nav-btn"),
+  packQuickToggle: document.getElementById("pack-quick-toggle"),
   stepsList: document.getElementById("steps-list"),
   locateBtn: document.getElementById("locate-btn"),
   toast: document.getElementById("toast"),
@@ -316,13 +318,16 @@ els.cancelRouteBtn.addEventListener("click", clearRoute);
 function startNavigation() {
   if (!state.route) return;
   state.navigating = true;
+  document.getElementById("app").classList.add("driving");
   els.routeSummary.classList.add("hidden");
   els.navHud.classList.remove("hidden");
   els.panel.classList.add("collapsed");
+  requestWakeLock();
 
   const pack = currentPack();
   TTS.setPack(els.voicePackSelect.value);
   TTS.speak(pack.depart());
+  updatePackQuickToggle();
 
   if (navigator.geolocation) {
     state.watchId = navigator.geolocation.watchPosition(
@@ -336,8 +341,10 @@ function startNavigation() {
 
 function stopNavigation() {
   state.navigating = false;
+  document.getElementById("app").classList.remove("driving");
   if (state.watchId != null) { navigator.geolocation.clearWatch(state.watchId); state.watchId = null; }
   stopSimulation();
+  releaseWakeLock();
   els.navHud.classList.add("hidden");
   if (state.route) els.routeSummary.classList.remove("hidden");
 }
@@ -354,9 +361,48 @@ els.muteBtn.addEventListener("click", () => {
   els.muteBtn.textContent = muted ? "🔇" : "🔊";
 });
 
+function updatePackQuickToggle() {
+  const pack = currentPack();
+  els.packQuickToggle.textContent = `🎙️ ${pack.label}`;
+}
+
 els.voicePackSelect.addEventListener("change", () => {
   TTS.setPack(els.voicePackSelect.value);
-  if (state.steps.length) renderStepsList();
+  updatePackQuickToggle();
+  if (state.navigating) updateNavHud();
+  else if (state.steps.length) renderStepsList();
+});
+
+els.packQuickToggle.addEventListener("click", () => {
+  const keys = Object.keys(VOICE_PACKS);
+  const nextIdx = (keys.indexOf(els.voicePackSelect.value) + 1) % keys.length;
+  els.voicePackSelect.value = keys[nextIdx];
+  els.voicePackSelect.dispatchEvent(new Event("change"));
+  showToast(`Voice: ${currentPack().label}`, 1500);
+});
+
+// ---------- screen wake lock (keep the display on while driving) ----------
+
+async function requestWakeLock() {
+  if (!("wakeLock" in navigator)) return;
+  try {
+    state.wakeLock = await navigator.wakeLock.request("screen");
+  } catch {
+    /* not fatal — e.g. low battery mode can deny this */
+  }
+}
+
+function releaseWakeLock() {
+  if (state.wakeLock) {
+    state.wakeLock.release().catch(() => {});
+    state.wakeLock = null;
+  }
+}
+
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState === "visible" && state.navigating && !state.wakeLock) {
+    requestWakeLock();
+  }
 });
 
 function handlePositionUpdate(latlon) {
@@ -442,13 +488,16 @@ function startSimulation() {
   state.activeStepIndex = 1;
   state.announced = {};
 
+  document.getElementById("app").classList.add("driving");
   els.routeSummary.classList.add("hidden");
   els.navHud.classList.remove("hidden");
   els.panel.classList.add("collapsed");
+  requestWakeLock();
 
   const pack = currentPack();
   TTS.setPack(els.voicePackSelect.value);
   TTS.speak(pack.depart());
+  updatePackQuickToggle();
 
   state.simTimer = setInterval(stepSimulation, SIM_TICK_MS);
 }
@@ -505,6 +554,7 @@ function boot() {
     );
   }
   TTS.setPack(els.voicePackSelect.value);
+  updatePackQuickToggle();
 }
 
 boot();

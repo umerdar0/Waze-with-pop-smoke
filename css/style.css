@@ -39,7 +39,7 @@ html, body {
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 12px 16px;
+  padding: calc(12px + env(safe-area-inset-top)) 16px 12px;
   background: linear-gradient(180deg, rgba(11,15,20,0.95), rgba(11,15,20,0.0));
   pointer-events: none;
 }
@@ -68,12 +68,13 @@ html, body {
 #destination-input {
   flex: 1;
   min-width: 0;
+  min-height: 48px;
   padding: 12px 14px;
   border-radius: var(--radius);
   border: 1px solid var(--border);
   background: var(--panel);
   color: var(--text);
-  font-size: 14px;
+  font-size: 16px;
   outline: none;
   box-shadow: 0 4px 14px rgba(0,0,0,0.35);
 }
@@ -81,12 +82,15 @@ html, body {
 #destination-input:focus { border-color: var(--accent); }
 
 #search-btn {
-  padding: 0 18px;
+  padding: 0 20px;
+  min-width: 52px;
+  min-height: 48px;
   border-radius: var(--radius);
   border: none;
   background: var(--accent);
   color: #05130a;
   font-weight: 700;
+  font-size: 15px;
   cursor: pointer;
   box-shadow: 0 4px 14px rgba(0,0,0,0.35);
 }
@@ -102,13 +106,16 @@ html, body {
   border-radius: var(--radius);
   overflow: hidden;
   box-shadow: 0 8px 24px rgba(0,0,0,0.5);
-  max-height: 260px;
+  max-height: 300px;
   overflow-y: auto;
 }
 #suggestions.hidden { display: none; }
 .suggestion-item {
-  padding: 10px 14px;
-  font-size: 13px;
+  padding: 14px;
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  font-size: 15px;
   cursor: pointer;
   border-bottom: 1px solid var(--border);
   color: var(--text);
@@ -124,6 +131,7 @@ html, body {
   border: 1px solid var(--border);
   border-radius: var(--radius);
   padding: 6px 10px;
+  min-height: 48px;
   box-shadow: 0 4px 14px rgba(0,0,0,0.35);
 }
 .switch-label { font-size: 11px; color: var(--text-dim); }
@@ -131,7 +139,7 @@ html, body {
   background: transparent;
   color: var(--text);
   border: none;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 600;
   outline: none;
 }
@@ -149,15 +157,15 @@ html, body {
 #locate-btn {
   position: absolute;
   right: 16px;
-  bottom: 200px;
+  bottom: calc(200px + env(safe-area-inset-bottom));
   z-index: 900;
-  width: 46px;
-  height: 46px;
+  width: 52px;
+  height: 52px;
   border-radius: 50%;
   border: 1px solid var(--border);
   background: var(--panel);
   color: var(--text);
-  font-size: 18px;
+  font-size: 20px;
   cursor: pointer;
   box-shadow: 0 4px 14px rgba(0,0,0,0.4);
 }
@@ -173,10 +181,18 @@ html, body {
   border-top: 1px solid var(--border);
   border-radius: 18px 18px 0 0;
   box-shadow: 0 -6px 24px rgba(0,0,0,0.45);
-  padding: 10px 16px 18px;
+  padding: 10px 16px calc(18px + env(safe-area-inset-bottom));
   max-height: 58vh;
   overflow-y: auto;
   transition: transform 0.25s ease;
+}
+
+/* Drive Mode: navigation is active — maximize the HUD, minimize distraction */
+#app.driving #topbar { display: none; }
+#app.driving #locate-btn { bottom: calc(16px + env(safe-area-inset-bottom)); }
+#app.driving #panel {
+  max-height: 46vh;
+  padding-top: calc(10px + env(safe-area-inset-top));
 }
 #panel.collapsed #steps-list { display: none; }
 
@@ -208,7 +224,9 @@ html, body {
   color: #05130a;
   border: none;
   font-weight: 700;
-  padding: 10px 18px;
+  font-size: 15px;
+  min-height: 48px;
+  padding: 10px 20px;
   border-radius: 10px;
   cursor: pointer;
 }
@@ -217,53 +235,105 @@ html, body {
   color: var(--text);
   border: 1px solid var(--border);
   font-weight: 600;
-  padding: 10px 14px;
+  font-size: 15px;
+  min-height: 48px;
+  padding: 10px 16px;
   border-radius: 10px;
   cursor: pointer;
 }
-.ghost-btn.small { padding: 6px 10px; font-size: 12px; }
+.ghost-btn.small { padding: 6px 10px; font-size: 12px; min-height: 0; }
 .primary-btn:hover, .ghost-btn:hover { filter: brightness(1.1); }
 
-/* Nav HUD */
-#nav-hud { padding-bottom: 8px; }
+/* Nav HUD — "Drive Mode": big, glanceable, mounted-phone-friendly */
+#nav-hud { padding-bottom: 4px; }
+
+#nav-controls-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+#pack-quick-toggle {
+  flex: 1;
+  min-width: 0;
+  background: var(--panel-2);
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-weight: 700;
+  font-size: 15px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  cursor: pointer;
+  text-align: left;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+#mute-btn {
+  background: var(--panel-2);
+  border: 1px solid var(--border);
+  color: var(--text);
+  width: 52px;
+  height: 52px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 22px;
+}
+#stop-nav-btn {
+  background: var(--accent-2);
+  border: none;
+  color: #1a0602;
+  font-weight: 800;
+  font-size: 15px;
+  padding: 0 18px;
+  height: 52px;
+  flex-shrink: 0;
+  border-radius: 12px;
+  cursor: pointer;
+}
+
 #nav-maneuver {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 18px;
 }
 #nav-icon {
-  font-size: 30px;
-  width: 56px;
-  height: 56px;
-  border-radius: 14px;
+  font-size: 56px;
+  width: 96px;
+  height: 96px;
+  border-radius: 20px;
   background: var(--panel-2);
   display: flex;
   align-items: center;
   justify-content: center;
   color: var(--accent);
   flex-shrink: 0;
+  line-height: 1;
 }
-#nav-instruction { font-size: 17px; font-weight: 700; line-height: 1.25; }
-#nav-distance { font-size: 13px; color: var(--text-dim); margin-top: 2px; }
+#nav-distance {
+  font-size: 34px;
+  font-weight: 800;
+  color: var(--accent);
+  line-height: 1.1;
+}
+#nav-instruction {
+  font-size: 21px;
+  font-weight: 700;
+  line-height: 1.3;
+  margin-top: 4px;
+}
 
 #nav-sub {
   display: flex;
   align-items: center;
-  gap: 14px;
-  margin-top: 12px;
-  font-size: 13px;
+  gap: 18px;
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+  font-size: 17px;
+  font-weight: 600;
   color: var(--text-dim);
-}
-#mute-btn {
-  margin-left: auto;
-  background: var(--panel-2);
-  border: 1px solid var(--border);
-  color: var(--text);
-  width: 34px;
-  height: 34px;
-  border-radius: 50%;
-  cursor: pointer;
-  font-size: 15px;
 }
 
 /* Steps list */
@@ -338,4 +408,50 @@ html, body {
     max-height: 70vh;
   }
   #locate-btn { bottom: 16px; }
+}
+
+/* iOS "Add to Home Screen" hint */
+#install-banner {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: calc(16px + env(safe-area-inset-bottom));
+  z-index: 1300;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--panel-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  font-size: 14px;
+  line-height: 1.4;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.5);
+}
+#install-banner.hidden { display: none; }
+#install-banner .ios-share-icon { display: inline-block; }
+#install-banner-close {
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text);
+  cursor: pointer;
+  font-size: 14px;
+}
+
+/* Short/landscape viewports (phone mounted sideways in a car) — compact everything
+   so Drive Mode fits in one glance without scrolling. */
+@media (max-height: 480px) {
+  #panel { max-height: 94vh; padding-top: 8px; }
+  #nav-controls-row { margin-bottom: 8px; }
+  #pack-quick-toggle, #mute-btn, #stop-nav-btn { min-height: 40px; height: 40px; }
+  #nav-maneuver { gap: 12px; }
+  #nav-icon { width: 64px; height: 64px; font-size: 34px; border-radius: 14px; }
+  #nav-distance { font-size: 24px; }
+  #nav-instruction { font-size: 15px; margin-top: 2px; }
+  #nav-sub { font-size: 13px; margin-top: 10px; padding-top: 10px; gap: 12px; }
+  #route-summary .eta { font-size: 18px; }
 }
