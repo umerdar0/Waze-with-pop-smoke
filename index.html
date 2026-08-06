@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>Pop Smoke GPS</title>
+<link rel="stylesheet" href="vendor/leaflet/leaflet.css" />
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="app">
+    <header id="topbar">
+      <div id="brand">
+        <span class="brand-mark">💨</span>
+        <span class="brand-name">Pop Smoke <em>GPS</em></span>
+      </div>
+      <form id="search-form" autocomplete="off">
+        <input id="destination-input" type="text" placeholder="Where to?" />
+        <div id="suggestions" class="hidden"></div>
+        <button type="submit" id="search-btn" aria-label="Search">Go</button>
+      </form>
+      <div id="voice-pack-toggle">
+        <label class="switch-label">Voice</label>
+        <select id="voice-pack-select">
+          <option value="standard">Standard</option>
+          <option value="popsmoke" selected>Pop Smoke 💨</option>
+        </select>
+      </div>
+    </header>
+
+    <main id="map"></main>
+
+    <section id="panel" class="collapsed">
+      <div id="panel-handle"></div>
+
+      <div id="route-summary" class="hidden">
+        <div class="summary-row">
+          <div>
+            <div id="eta" class="eta">--</div>
+            <div id="dist-time" class="dist-time">-- &middot; --</div>
+          </div>
+          <div id="route-actions">
+            <button id="start-nav-btn" class="primary-btn">Start</button>
+            <button id="simulate-btn" class="ghost-btn">Simulate</button>
+            <button id="cancel-route-btn" class="ghost-btn">Cancel</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="nav-hud" class="hidden">
+        <div id="nav-maneuver">
+          <div id="nav-icon">↑</div>
+          <div id="nav-text">
+            <div id="nav-instruction">--</div>
+            <div id="nav-distance">--</div>
+          </div>
+        </div>
+        <div id="nav-sub">
+          <span id="nav-eta">--</span>
+          <span id="nav-remaining">--</span>
+          <button id="mute-btn" title="Mute voice">🔊</button>
+          <button id="stop-nav-btn" class="ghost-btn small">End</button>
+        </div>
+      </div>
+
+      <ol id="steps-list"></ol>
+    </section>
+
+    <button id="locate-btn" title="Center on my location">📍</button>
+    <div id="toast" class="hidden"></div>
+  </div>
+
+  <script src="vendor/leaflet/leaflet.js"></script>
+  <script src="js/voices.js"></script>
+  <script src="js/tts.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
