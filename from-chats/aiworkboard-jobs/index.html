@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AIWorkBoard Jobs</title>
+<meta name="claude:search" content="A job board website for AI-era work: AI training jobs, AI-assisted roles, AI operations and technical jobs, most of them remote. Visitors search and filter listings by category, remote, and whether coding is needed, sign up for job alerts, and employers see posting prices and a post-a-job form. Bold black, white and red layout like a train departure board or Swiss timetable.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,800&family=Archivo:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, clear and fast
+   IDEA a departure board: jobs listed like trains, with pay as the big hanging figure
+   PICTURE the live job list itself, filterable, opening the page under a modest title
+   COLOUR white, black, signal red #e4002b, one grey
+   TYPE Archivo wide 800 + Archivo
+   LAYOUT laptop: title strip with counts, filters row, list full width; phone: title, filters, stacked job rows */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#0e0e0e,#f2f2f2);--red:light-dark(#e4002b,#ff4a62);--grey:light-dark(#6a6a6a,#9a9a9a);--line:light-dark(#e2e2e2,#262626);--pale:light-dark(#f4f4f4,#171717)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,sans-serif;font-stretch:112%;font-weight:800;line-height:1.05;letter-spacing:-.02em;margin:0;text-wrap:balance}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 20px;background:var(--red);color:#fff;font:600 16px Archivo,sans-serif;border:0;text-decoration:none;cursor:pointer}
+.btn.dark{background:var(--ink);color:var(--bg)}
+input,select,textarea{font:16px Archivo,sans-serif;padding:10px 12px;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);border-radius:0;width:100%}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+nav{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;justify-content:space-between;padding:14px max(5vw,16px);border-top:8px solid var(--ink)}
+.logo{font:800 20px Archivo,sans-serif;font-stretch:112%;color:var(--ink);text-decoration:none}.logo span{color:var(--red)}
+.nl{display:flex;flex-wrap:wrap;gap:4px 20px;align-items:center}.nl a{color:var(--ink);text-decoration:none}
+</style>
+<nav><a class="logo" href="#top">AIWork<span>Board</span></a><div class="nl"><a href="#jobs">Jobs</a><a href="#alerts">Job alerts</a><a href="#employers">For employers</a><a class="btn" href="#post">Post a job</a></div></nav>
+
+<style>
+.top{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px;align-items:end;border-bottom:3px solid var(--ink);padding-bottom:20px}
+.top h1{font-size:clamp(32px,5vw,52px)}
+.top p{margin:12px 0 0;color:var(--grey);max-width:56ch;font-size:17px}
+.counts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.counts div{border-left:3px solid var(--red);padding-left:10px}
+.counts b{display:block;font:800 clamp(26px,3.5vw,38px)/1 Archivo,sans-serif;font-stretch:112%}
+.counts span{font-size:13px;color:var(--grey)}
+@media(max-width:760px){.top{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="top" style="padding-bottom:0"><div class="wrap top">
+<div><h1>Jobs for the AI era, most of them remote</h1><p>Paid work training AI, using AI tools, and building with AI. Every listing shows the pay and whether you need to code.</p></div>
+<div class="counts"><div><b id="cAll">0</b><span>open jobs</span></div><div><b id="cNo">0</b><span>no coding needed</span></div><div><b id="cRem">0</b><span>remote</span></div></div>
+</div></section>
+
+<style>
+.filters{display:grid;grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr));gap:10px;margin:20px 0 8px}
+.filters label{font-size:13px;color:var(--grey);display:grid;gap:4px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 14px}
+.chip{min-height:40px;padding:0 14px;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);font:600 15px Archivo,sans-serif;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.list{border-top:3px solid var(--ink)}
+.job{display:grid;grid-template-columns:minmax(120px,.8fr) minmax(0,2.2fr) minmax(0,1fr) auto;gap:16px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line)}
+.pay{font:800 clamp(20px,2.4vw,26px)/1.1 Archivo,sans-serif;font-stretch:112%;white-space:nowrap}
+.pay small{display:block;font:400 13px Archivo,sans-serif;color:var(--grey)}
+.job h3{font-size:19px;font-stretch:100%;letter-spacing:-.01em}
+.job .co{color:var(--grey);font-size:15px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.t{font-size:13px;padding:2px 8px;background:var(--pale);white-space:nowrap}
+.t.no{background:var(--red);color:#fff}
+.job .btn{min-height:40px;padding:0 16px}
+.empty{padding:28px 0;color:var(--grey)}
+.sample{font-size:13px;color:var(--grey);margin:10px 0 0}
+@media(max-width:860px){.filters{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.filters label:first-child{grid-column:1/-1}.job{grid-template-columns:minmax(0,1fr) auto}.job .pay{grid-column:1/-1}.job .tags{grid-column:1/-1;order:3}}
+</style>
+<section class="band" id="jobs" style="padding-top:0"><div class="wrap">
+<div class="filters">
+<label for="q">Search<input id="q" type="search" placeholder="Try: writer, rater, Spanish"></label>
+<label for="cat">Category<select id="cat"><option value="">All</option><option>AI training</option><option>AI-assisted</option><option>AI operations</option><option>Technical</option></select></label>
+<label for="where">Location<select id="where"><option value="">Anywhere</option><option>Remote</option><option>Hybrid</option><option>On-site</option></select></label>
+<label for="sort">Sort<select id="sort"><option value="new">Newest</option><option value="pay">Highest pay</option></select></label>
+</div>
+<div class="chips"><button class="chip" id="nocode" aria-pressed="false" type="button">No coding needed</button><button class="chip" id="part" aria-pressed="false" type="button">Part-time or flexible</button></div>
+<div class="list" id="list"></div>
+<p class="sample">Sample listings with made-up companies, to show how the board works. Real listings load before launch.</p>
+</div></section>
+
+<style>
+.alerts{background:var(--ink);color:var(--bg)}
+.alerts .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center}
+.alerts p{opacity:.8;margin:10px 0 0}
+.af{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px}
+.af input{border-color:var(--bg);background:transparent;color:var(--bg)}
+.msg{font-size:15px;margin-top:10px;min-height:1.4em}
+@media(max-width:760px){.alerts .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band alerts" id="alerts"><div class="wrap">
+<div><h2 style="font-size:clamp(26px,3.6vw,38px)">New AI jobs in your inbox every Monday</h2><p>Free weekly email: the best new listings, sorted by pay, with no-coding jobs marked.</p></div>
+<div><form class="af" id="af" novalidate><label for="ae" style="position:absolute;left:-9999px">Email</label><input id="ae" type="email" placeholder="you@email.com" autocomplete="email"><button class="btn" type="submit">Get alerts</button></form><div class="msg" id="amsg"></div></div>
+</div></section>
+
+<style>
+.emp .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:32px}
+.prices{border-top:3px solid var(--ink)}
+.prices div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.prices b{font:800 24px Archivo,sans-serif;font-stretch:112%;white-space:nowrap}
+.prices span small{display:block;color:var(--grey);font-size:14px}
+@media(max-width:760px){.emp .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band emp" id="employers"><div class="wrap">
+<div><h2 style="font-size:clamp(28px,4vw,40px)">Hire people who already work with AI</h2><p style="color:var(--grey)">Your post goes on the board, into the Monday alert email, and out on our social channels. Your first post is free while we launch.</p></div>
+<div class="prices">
+<div><span>Job post<small>Live for 30 days</small></span><b>$99</b></div>
+<div><span>Featured post<small>Pinned to the top and highlighted in the newsletter</small></span><b>+$50</b></div>
+<div><span>Newsletter sponsor<small>Your message at the top of one Monday email</small></span><b>from $150</b></div>
+</div>
+</div></section>
+
+<style>
+.post{background:var(--pale)}
+.pf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;max-width:900px}
+.pf label{font-weight:600;font-size:15px;display:grid;gap:6px}
+.pf .full{grid-column:1/-1}
+.pf textarea{min-height:110px;resize:vertical}
+@media(max-width:600px){.pf{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band post" id="post"><div class="wrap">
+<h2 style="font-size:clamp(28px,4vw,40px);margin-bottom:20px">Post a job</h2>
+<form class="pf" id="pf" novalidate>
+<label for="pt">Job title<input id="pt" required></label>
+<label for="pc">Company<input id="pc" required autocomplete="organization"></label>
+<label for="pcat">Category<select id="pcat"><option>AI training</option><option>AI-assisted</option><option>AI operations</option><option>Technical</option></select></label>
+<label for="ppay">Pay (range and unit)<input id="ppay" placeholder="$25–35/hr"></label>
+<label for="ploc">Location<select id="ploc"><option>Remote</option><option>Hybrid</option><option>On-site</option></select></label>
+<label for="pcode">Coding needed?<select id="pcode"><option>No</option><option>Yes</option></select></label>
+<label class="full" for="pdesc">What the job involves<textarea id="pdesc"></textarea></label>
+<label for="pem">Your email<input id="pem" type="email" required autocomplete="email"></label>
+<label for="pfeat">Upgrade<select id="pfeat"><option>Standard post</option><option>Featured post (+$50)</option></select></label>
+<div class="full"><button class="btn" type="submit">Submit job</button><div class="msg" id="pmsg"></div></div>
+</form>
+</div></section>
+
+<style>
+footer{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-between;font-size:14px;color:var(--grey);border-top:8px solid var(--ink)}
+</style>
+<footer class="band"><div><b style="color:var(--ink)">AIWorkBoard</b> · Jobs for the AI era</div><div>Contact: jobs@aiworkboard.com (sample address)</div></footer>
+
+<script>
+{
+const J=[
+{t:"AI response rater (English)",c:"Lumen Data Co.",cat:"AI training",loc:"Remote",lo:20,hi:28,u:"/hr",code:false,flex:true,d:1},
+{t:"Spanish AI writing trainer",c:"Polyglot Labs",cat:"AI training",loc:"Remote",lo:25,hi:35,u:"/hr",code:false,flex:true,d:1},
+{t:"AI content marketer",c:"Northbeam Agency",cat:"AI-assisted",loc:"Remote",lo:55,hi:70,u:"k/yr",code:false,flex:false,d:2},
+{t:"Prompt writer, customer support bots",c:"HelpLoop",cat:"AI operations",loc:"Remote",lo:30,hi:45,u:"/hr",code:false,flex:true,d:2},
+{t:"Automation builder (no-code tools)",c:"Brightside Ops",cat:"AI operations",loc:"Hybrid",lo:65,hi:85,u:"k/yr",code:false,flex:false,d:3},
+{t:"Chatbot tester, healthcare",c:"CareSignal",cat:"AI training",loc:"Remote",lo:30,hi:40,u:"/hr",code:false,flex:true,d:3},
+{t:"Designer using AI image tools",c:"Studio Kite",cat:"AI-assisted",loc:"Remote",lo:60,hi:80,u:"k/yr",code:false,flex:false,d:4},
+{t:"AI project coordinator",c:"Meridian Health Group",cat:"AI operations",loc:"On-site",lo:70,hi:90,u:"k/yr",code:false,flex:false,d:5},
+{t:"Machine learning engineer",c:"Fathom Systems",cat:"Technical",loc:"Hybrid",lo:150,hi:190,u:"k/yr",code:true,flex:false,d:5},
+{t:"Math expert for AI training",c:"Lumen Data Co.",cat:"AI training",loc:"Remote",lo:40,hi:60,u:"/hr",code:false,flex:true,d:6},
+{t:"Python developer, AI agents",c:"Relay Robotics",cat:"Technical",loc:"Remote",lo:120,hi:160,u:"k/yr",code:true,flex:false,d:6},
+{t:"Sales rep using AI outreach tools",c:"Crestline Software",cat:"AI-assisted",loc:"Remote",lo:50,hi:65,u:"k/yr",code:false,flex:false,d:7}
+];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const yearly=j=>j.u==='/hr'?j.hi*2000:j.hi*1000;
+let noCode=false,part=false;
+$('cAll').textContent=J.length;$('cNo').textContent=J.filter(j=>!j.code).length;$('cRem').textContent=J.filter(j=>j.loc==='Remote').length;
+function render(){
+const q=$('q').value.trim().toLowerCase(),cat=$('cat').value,w=$('where').value;
+let r=J.filter(j=>(!q||(j.t+' '+j.c+' '+j.cat).toLowerCase().includes(q))&&(!cat||j.cat===cat)&&(!w||j.loc===w)&&(!noCode||!j.code)&&(!part||j.flex));
+r.sort($('sort').value==='pay'?(a,b)=>yearly(b)-yearly(a):(a,b)=>a.d-b.d);
+$('list').innerHTML=r.length?r.map(j=>`<div class="job"><div class="pay">$${j.lo}–${j.hi}${esc(j.u)}<small>${j.d===1?'Posted today':'Posted '+j.d+' days ago'}</small></div><div><h3>${esc(j.t)}</h3><div class="co">${esc(j.c)}</div></div><div class="tags"><span class="t">${esc(j.cat)}</span><span class="t">${esc(j.loc)}</span>${j.code?'<span class="t">Coding</span>':'<span class="t no">No coding</span>'}${j.flex?'<span class="t">Flexible</span>':''}</div><a class="btn dark" href="#alerts">Apply</a></div>`).join(''):'<div class="empty">No jobs match those filters. Try clearing one, or sign up for alerts below.</div>';
+}
+['q','cat','where','sort'].forEach(id=>$(id).addEventListener('input',render));
+$('nocode').addEventListener('click',e=>{noCode=!noCode;e.currentTarget.setAttribute('aria-pressed',noCode);render()});
+$('part').addEventListener('click',e=>{part=!part;e.currentTarget.setAttribute('aria-pressed',part);render()});
+const okEm=v=>/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v.trim());
+$('af').addEventListener('submit',e=>{e.preventDefault();$('amsg').textContent=okEm($('ae').value)?'You\'re on the list. Alerts start once the email service is connected.':'Please enter a valid email.'});
+$('pf').addEventListener('submit',e=>{e.preventDefault();
+if(!$('pt').value.trim()||!$('pc').value.trim()||!okEm($('pem').value)){$('pmsg').textContent='Please add a job title, company and a valid email.';return}
+$('pmsg').textContent='Thanks, your job is received for review. Payment opens once online checkout is connected.'});
+render();
+}
+</script>
+</body>
+</html>

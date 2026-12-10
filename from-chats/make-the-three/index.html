@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Make the Three: does AI recommend your practice?</title>
+<meta name="claude:search" content="Marketing website for Make the Three, a service that checks whether ChatGPT and Gemini recommend a local dentist or med spa and delivers a fix list. Shows a sample snapshot as bar and dot charts, how the audit works, pricing in a table, and a free snapshot request form. Newspaper graphics style with pink, black and teal, like a financial-paper data page.">
+<meta name="description" content="Find out whether ChatGPT and Gemini recommend your dental practice or med spa, and what to fix. Free snapshot, dated and repeatable.">
+<meta name="theme-color" content="#ffe3dc">
+<meta property="og:title" content="Make the Three: does AI recommend your practice?">
+<meta property="og:description" content="We ask ChatGPT and Gemini the questions your patients ask, count how often you are named, and send the fixes.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%231a1817'/%3E%3Cpath d='M14 48 28 14h8l14 34h-9l-2.5-7h-15L21 48zm16-15h8l-4-11z' fill='%23ffe3dc'/%3E%3Ccircle cx='50' cy='46' r='5' fill='%23ff7a9c'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a sober data page for busy practice owners
+   IDEA the page is a newspaper graphics desk's report on one practice: headline finding, one exhibit, small multiples
+   PICTURE Exhibit 1, a bar chart of who AI named when asked 30 times, with the owner's practice at the bottom
+   COLOUR pale pink ground, ink, teal for competitors, claret for the owner's practice
+   TYPE Libre Franklin 800 headlines + Libre Franklin 400/600 text
+   LAYOUT laptop: headline left with the one big number right, exhibit full width under; phone: headline, number, exhibit */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#161110);--pink:light-dark(#ffe3dc,#241917);--ink:light-dark(#1a1817,#f6ece8);--soft:light-dark(#5a524e,#c9b9b2);--teal:light-dark(#0d7680,#4cc3cf);--claret:light-dark(#990f3d,#ff7a9c);--line:light-dark(#d8c9c3,#3d302c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Libre Franklin",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:800;line-height:1.05;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h2{font-size:clamp(28px,3.6vw,40px)}
+p{margin:0}
+a{color:inherit}
+.band{padding:clamp(32px,5vw,72px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;background:var(--ink);color:var(--bg);font:600 16px "Libre Franklin",sans-serif;border:2px solid var(--ink);text-decoration:none;cursor:pointer;white-space:nowrap}
+.btn.line{background:transparent;color:var(--ink)}
+:focus-visible{outline:3px solid var(--claret);outline-offset:3px}
+.sample{font-size:14px;color:var(--soft)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<style>
+.skip{position:absolute;left:-9999px;top:8px;background:var(--ink);color:var(--bg);padding:12px 16px;z-index:10;font-weight:600}
+.skip:focus{left:8px}
+.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:3px solid var(--ink)}
+.top .wrap{display:flex;flex-wrap:wrap;gap:6px 24px;align-items:center;justify-content:space-between;padding:10px max(5vw,16px)}
+.logo{font-weight:800;font-size:21px;letter-spacing:-.02em;text-decoration:none;display:inline-block;padding:10px 0}
+.logo i{font-style:normal;color:var(--claret)}
+.nl{display:flex;flex-wrap:wrap;align-items:center;gap:2px 22px}
+.nl a:not(.btn){text-decoration:none;font-weight:600;font-size:15px;padding:10px 0}
+.nl .btn{min-height:40px;padding:0 16px;font-size:15px}
+@media(max-width:640px){.nl a:not(.btn){display:none}}
+</style>
+<a class="skip" href="#snapshot">Skip to the request form</a>
+<header class="top"><div class="wrap"><a class="logo" href="#top">Make the <i>Three</i></a><nav class="nl" aria-label="Main"><a href="#exhibit2">What we measure</a><a href="#how">How it works</a><a href="#pricing">Pricing</a><a class="btn" href="#snapshot">Free snapshot</a></nav></div></header>
+
+<style>
+.hero{background:var(--pink);padding-bottom:clamp(28px,4vw,56px)}
+.hg{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:clamp(20px,4vw,64px);align-items:end}
+.hero h1{font-size:clamp(36px,5.4vw,60px);max-width:17ch}
+.hero .lede{font-size:19px;max-width:54ch;margin:18px 0 26px;color:var(--soft)}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.stat{border-top:6px solid var(--claret);padding-top:12px}
+.stat b{display:block;font-size:clamp(64px,9vw,112px);line-height:.9;letter-spacing:-.04em;color:var(--claret)}
+.stat span{display:block;font-size:17px;font-weight:600;margin-top:10px;max-width:24ch}
+.stat small{display:block;font-size:14px;color:var(--soft);margin-top:6px}
+@media(max-width:820px){.hg{grid-template-columns:minmax(0,1fr)}.stat{max-width:340px}}
+</style>
+<section class="hero band" id="top"><div class="wrap hg">
+<div>
+<h1>Ask AI for a dentist and it names three. Is yours one of them?</h1>
+<p class="lede">Patients now ask ChatGPT and Gemini who to book. We ask the same questions for your practice, count how often you are named, and send back the fixes.</p>
+<div class="cta"><a class="btn" href="#snapshot">Get your free snapshot</a><a class="btn line" href="#exhibit1">See a sample</a></div>
+</div>
+<div class="stat"><b>3 of 30</b><span>times the sample practice below was named</span><small>Same question, asked 30 times</small></div>
+</div></section>
+
+<style>
+.why{background:var(--bg);border-bottom:2px solid var(--ink)}
+.why h2{max-width:24ch}
+.why .lead2{color:var(--soft);font-size:18px;max-width:62ch;margin:12px 0 28px}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:4px solid var(--ink)}
+.nums div{padding:20px 24px 8px 0}
+.nums b{display:block;font-size:clamp(48px,6vw,76px);line-height:.95;font-weight:800;letter-spacing:-.04em;color:var(--claret)}
+.nums span{display:block;margin-top:10px;font-size:17px;max-width:30ch}
+.src2{font-size:14px;color:var(--soft);margin:20px 0 0;padding:0;list-style:none}.src2 li{margin:0}.src2 a{display:inline-block;padding:11px 0;min-height:44px}
+@media(max-width:760px){.nums{grid-template-columns:1fr}.nums div{border-bottom:1px solid var(--line);padding:18px 0}}
+</style>
+<section class="why band" id="why"><div class="wrap">
+<h2>Where patients look is changing fast</h2>
+<p class="lead2">In one 2026 consumer survey, nearly half of US adults had used an AI tool to get a local business recommendation. A year earlier it was a small fraction. Your next new patient may already have asked.</p>
+<div class="nums">
+<div><b>45%</b><span>of US consumers used ChatGPT or similar AI tools for local business recommendations, up from 6% a year earlier</span></div>
+<div><b>83 to 71%</b><span>fall in the share who used Google for local recommendations over the same year</span></div>
+<div><b>5%</b><span>go straight from an AI answer to buying. Most check reviews and the website first</span></div>
+</div>
+<ul class="src2"><li>Sources: <a href="https://news.designrush.com/ai-local-business-discovery-website-strategy">BrightLocal 2026 Local Consumer Review Survey, 1,002 US adults, via DesignRush</a></li><li><a href="https://www.yext.com/resources/consumer-search-behaviors-full-report">Yext 2026 Consumer Search Behaviors Report, 3,848 consumers</a> (source of the 5% figure)</li><li>Survey results vary by who is asked.</li></ul>
+<p style="margin-top:22px;font-weight:600;max-width:60ch">That is why we check two things: whether AI names you, and whether what patients find next (reviews, hours, your site) backs it up.</p>
+</div></section>
+
+<style>
+.ex{background:var(--pink);padding-top:0}
+.card{background:var(--bg);border:2px solid var(--ink);padding:clamp(18px,3vw,36px)}
+.card h3{font-size:clamp(20px,2.4vw,26px);max-width:34ch}
+.card .sub{color:var(--soft);font-size:15px;margin:8px 0 22px;max-width:70ch}
+.bars{display:grid;gap:10px}
+.row{display:grid;grid-template-columns:minmax(120px,230px) minmax(0,1fr) 54px;gap:14px;align-items:center}
+.row .nm{font-weight:600;font-size:16px}
+.row .tr{height:30px;background:linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/33.3333% 100%,color-mix(in srgb,var(--ink) 7%,transparent);border-right:1px solid var(--line);position:relative}
+.row .fl{position:absolute;inset:0 auto 0 0;width:0;background:var(--teal);transition:width .9s cubic-bezier(.2,.7,.2,1)}
+.row .v{font-weight:800;font-size:19px;text-align:right;white-space:nowrap}
+.row.me .nm,.row.me .v{color:var(--claret)}
+.row.me .fl{background:var(--claret)}
+.axis{display:grid;grid-template-columns:minmax(120px,230px) minmax(0,1fr) 54px;gap:14px;margin-top:6px;font-size:13px;color:var(--soft)}
+.axis div:nth-child(2){position:relative;height:1.4em}
+.axis div:nth-child(2) span{position:absolute;top:0;transform:translateX(-50%);white-space:nowrap}
+.axis div:nth-child(2) span:first-child{transform:none}
+.axis div:nth-child(2) span:last-child{transform:translateX(-100%)}
+.note{margin-top:22px;border-left:5px solid var(--claret);padding:2px 0 2px 14px;font-weight:600;max-width:60ch}
+@media(max-width:560px){.row{grid-template-columns:minmax(0,1fr) 46px;gap:4px 10px}.row .nm{grid-column:1/-1}.row .tr{grid-column:1}.axis{display:none}}
+</style>
+
+<style>
+.seen{background:var(--bg);border-top:2px solid var(--ink)}
+.sg{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(24px,5vw,64px);align-items:start}
+.seen h2{margin-bottom:12px;max-width:20ch}
+.chat{background:var(--pink);border:2px solid var(--ink);padding:0;max-width:620px}
+.chat .bar{display:flex;justify-content:space-between;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:10px 16px;border-bottom:2px solid var(--ink)}
+.chat .q{padding:16px;border-bottom:1px solid var(--line);font-weight:700}
+.chat .q small{display:block;font-weight:500;color:var(--soft);font-size:13px;margin-bottom:4px}
+.chat .a{padding:16px}
+.chat ol{margin:8px 0 12px;padding-left:22px}.chat li{margin:8px 0}
+.chat li span{color:var(--soft);display:block;font-size:15px}
+.seen .pts{list-style:none;padding:0;margin:20px 0 0}
+.seen .pts li{border-top:2px solid var(--ink);padding:14px 0}
+.seen .pts b{display:block;font-size:19px}
+@media(max-width:820px){.sg{grid-template-columns:1fr}}
+</style>
+<section class="seen band" id="seen"><div class="wrap sg">
+<div class="chat" role="img" aria-label="Sample AI answer: a patient asks for the best family dentist in Garden City and the assistant names three practices. The sample practice is not among them.">
+<div class="bar"><span>Sample answer</span><span>made-up practices</span></div>
+<div class="q"><small>A patient types</small>Who is the best family dentist in Garden City that takes my insurance?</div>
+<div class="a"><p style="margin:0">Here are three well-regarded options:</p>
+<ol><li><b>Oakline Dental</b><span>Family and cosmetic care. Accepts most major plans.</span></li>
+<li><b>Harbor Family Dentistry</b><span>Known for care with children. Evening hours.</span></li>
+<li><b>Birchwood Dental Group</b><span>Several locations. Online booking.</span></li></ol>
+<p style="margin:0;font-size:14px;color:var(--soft)">That is the whole answer. The patient books one of the three.</p></div>
+</div>
+<div>
+<h2>This is what your next patient reads</h2>
+<p style="color:var(--soft);font-size:18px;max-width:46ch">There is no page two. The assistant names a few practices and the patient picks. We ask the questions for your town and show you what comes back.</p>
+<ul class="pts">
+<li><b>Are you named at all?</b>We count it across ChatGPT and Gemini, several times each.</li>
+<li><b>Is what it says about you true?</b>Wrong hours, a closed branch or a missing service all lose bookings quietly.</li>
+<li><b>What do the named practices have that you lack?</b>That gap is your fix list.</li>
+</ul>
+</div>
+</div></section>
+
+<section class="ex band" id="exhibit1"><div class="wrap"><div class="card">
+<h3>Exhibit 1. Who AI named when we asked for “the best family dentist in Garden City”</h3>
+<p class="sub">30 answers, half from ChatGPT and half from Gemini. Each bar is the number of answers that named the practice.</p>
+<noscript><p class="sample">Named in 30 answers: Oakline Dental 24, Harbor Family Dentistry 19, Birchwood Dental Group 12, Meadow Street Dentistry 7, Your practice 3.</p></noscript>
+<div class="bars" id="bars" role="img" aria-label="Bar chart: four competing practices were named 24, 19, 12 and 7 times out of 30; the sample practice was named 3 times."></div>
+<div class="axis"><div></div><div><span style="left:0">0</span><span style="left:33.3333%">10</span><span style="left:66.6667%">20</span><span style="left:100%">30 answers</span></div><div></div></div>
+<p class="note">A patient who asks once sees about three names. This practice is fifth.</p>
+<p class="sample" style="margin-top:14px">Sample data with made-up practices, to show the format of a real snapshot.</p>
+</div></div></section>
+
+<style>
+.sm{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.5vw,32px);margin-top:28px}
+.pan{border-top:4px solid var(--ink);padding-top:14px}
+.pan h3{font-size:19px;margin-bottom:4px}
+.pan .cap{font-size:14px;color:var(--soft);margin-bottom:16px;min-height:2.9em}
+.dr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 12px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line);font-size:15px}
+.dots{display:flex;gap:4px}
+.dots.g5{display:grid;grid-template-columns:repeat(5,15px);gap:6px}
+.dots i{width:13px;height:13px;border-radius:50%;border:2px solid var(--ink);display:block}
+.dots i.on{background:var(--claret);border-color:var(--claret)}
+.wf li{margin:0 0 10px;padding-left:20px;position:relative;font-size:15px;list-style:none}
+.wf li::before{content:"";position:absolute;left:0;top:.5em;width:9px;height:9px;background:var(--claret)}
+.wf{margin:0;padding:0}
+@media(max-width:900px){.sm{grid-template-columns:minmax(0,1fr)}.pan .cap{min-height:0}}
+</style>
+<section class="band" id="exhibit2"><div class="wrap">
+<h2>The same snapshot, broken down three ways</h2>
+<p style="max-width:62ch;margin-top:12px;color:var(--soft)">AI answers change from one run to the next, so we never report a single ranking. We ask each question several times and count.</p>
+<div class="sm">
+<div class="pan"><h3>By assistant</h3><p class="cap">Named in 15 answers each. Filled dot means named.</p><div id="pA"></div></div>
+<div class="pan"><h3>By question</h3><p class="cap">Each question asked 6 times. Filled dot means named.</p><div id="pB"></div></div>
+<div class="pan"><h3>Wrong facts AI repeated</h3><p class="cap">Found while reading the answers. Each one is fixable.</p><ul class="wf"><li>Saturday listed as closed; the practice opens Saturdays</li><li>An address from a 2019 directory listing</li><li>“Not accepting new patients”, copied from an old review</li></ul></div>
+</div>
+<p class="sample" style="margin-top:20px">Sample data, same practice as Exhibit 1.</p>
+</div></section>
+
+<style>
+.fx{padding-top:0}
+.fx h3{font-size:clamp(20px,2.4vw,26px);border-top:4px solid var(--ink);padding-top:14px}
+.fl2{margin:16px 0 0;padding:0;list-style:none}
+.fl2 li{display:grid;grid-template-columns:96px minmax(0,1fr);gap:6px 20px;padding:16px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.tag{font-size:14px;font-weight:800;padding:3px 10px;border:2px solid var(--ink);text-align:center;white-space:nowrap}
+.tag.hi{background:var(--claret);border-color:var(--claret);color:var(--bg)}
+.fl2 b{display:block;font-size:18px}
+.fl2 span.d{color:var(--soft);font-size:15px;display:block;margin-top:2px}
+@media print{.top,.skip,form,.cta{display:none!important}body{background:#fff}}
+@media(max-width:560px){.fl2 li{grid-template-columns:minmax(0,1fr)}.tag{justify-self:start}}
+</style>
+<section class="fx band"><div class="wrap">
+<h3>Exhibit 3. Three of the fixes from this sample, ranked by impact</h3>
+<ul class="fl2">
+<li><span class="tag hi">High impact</span><div><b>Add Saturday hours to the Google profile and the website footer</b><span class="d">The wrong-hours answer came from a profile that never listed them.</span></div></li>
+<li><span class="tag hi">High impact</span><div><b>Rewrite the services page to name the town and the insurance plans accepted</b><span class="d">Today it says “family dentistry” with no place and no insurance, so AI has nothing to match.</span></div></li>
+<li><span class="tag">Medium</span><div><b>Ask recent patients for reviews that mention the treatment they had</b><span class="d">Reviews that name a service are what AI quotes when it explains a recommendation.</span></div></li>
+</ul>
+<p class="sample" style="margin-top:14px">Illustrative fixes for the sample practice. Your list is built from your own results.</p>
+</div></section>
+
+<style>
+.how{background:var(--ink);color:var(--bg)}
+.hw{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,48px);margin-top:32px}
+.st{border-top:4px solid var(--bg);padding-top:14px}
+.st b{display:block;font-size:72px;line-height:.9;font-weight:800;color:var(--pink);letter-spacing:-.04em}
+.st h3{font-size:22px;margin:12px 0 8px}
+.st p{opacity:.85}
+.how h2{max-width:20ch}
+@media(max-width:800px){.hw{grid-template-columns:minmax(0,1fr)}.st b{font-size:56px}}
+</style>
+
+<style>
+.meth{background:var(--bg)}
+.mg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:start}
+.meth h2{margin-bottom:14px}
+.meth ol{padding-left:22px;margin:0 0 18px}.meth li{margin:9px 0}
+.never{border:2px solid var(--ink);padding:22px 24px;background:var(--pink)}
+.never h3{margin-bottom:10px}.never ul{margin:0;padding-left:20px}.never li{margin:8px 0}
+.is{margin-top:26px}.is h3{margin-bottom:8px}
+@media(max-width:820px){.mg{grid-template-columns:1fr}}
+</style>
+<section class="meth band" id="method"><div class="wrap mg">
+<div>
+<h2>How we test, exactly</h2>
+<ol>
+<li>We write the five questions a new patient would ask in your town, such as "best family dentist in your town" and "who takes my insurance".</li>
+<li>We ask each question three times on ChatGPT and three times on Gemini, because answers change from run to run.</li>
+<li>We record every name given, how often yours appears, and any wrong facts stated about you: hours, services, address.</li>
+<li>We compare you with the practices that are named most, and trace what they have that you do not.</li>
+<li>You get a dated results page you can compare with next month.</li>
+</ol>
+<p class="sample">The sample above uses the same method on a made-up practice.</p>
+<div class="is"><h3>Who this is for</h3><p>Owners of independent dental practices and med spas who want to know what new patients are being told before they call. Not for you if you only want a ranking guarantee: nobody can honestly give one.</p></div>
+</div>
+<div class="never">
+<h3>What we will never do</h3>
+<ul>
+<li>Promise you will be recommended by AI</li>
+<li>Write fake reviews or buy them</li>
+<li>Ask for your logins, patient lists or any patient information</li>
+<li>Lock you into a contract. The audit is one payment; tracking can be cancelled any month</li>
+<li>Hide a result that makes us look bad</li>
+</ul>
+</div>
+</div></section>
+
+<section class="how band" id="how"><div class="wrap">
+<h2>What happens after you say yes</h2>
+<div class="hw">
+<div class="st"><b>1</b><h3>We ask like a patient</h3><p>Five questions a real patient in your town would ask, each asked 3 times in ChatGPT and 3 times in Gemini. Thirty answers in all.</p></div>
+<div class="st"><b>2</b><h3>We count and compare</h3><p>Were you named, in what position, who was named instead, and what wrong facts were repeated. Dated, with every question written down.</p></div>
+<div class="st"><b>3</b><h3>You get the fix list</h3><p>One page of results and ten to fifteen plain steps, ranked by impact: website wording, Google profile, listings, reviews. Delivered within 48 hours of your request.</p></div>
+</div>
+</div></section>
+
+<style>
+.pt{width:100%;border-collapse:collapse;margin-top:26px;font-size:16px}
+.pt th{text-align:left;font-size:14px;font-weight:600;color:var(--soft);padding:8px 14px 8px 0;border-bottom:3px solid var(--ink)}
+.pt td{padding:18px 14px 18px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.pt .p{font-size:30px;font-weight:800;letter-spacing:-.02em;white-space:nowrap}
+.pt .p small{font-size:15px;font-weight:600;color:var(--soft)}
+.pt .n{font-weight:800;font-size:19px;width:190px;white-space:nowrap}
+.pt tr.hot td{background:var(--pink)}
+.pt tr.hot td:first-child{box-shadow:inset 4px 0 0 var(--claret)}
+.pt .btn{min-height:44px;padding:0 16px;font-size:15px}
+.pt td:last-child{text-align:right;padding-right:0}
+@media(max-width:700px){.pt thead{display:none}.pt tr{display:grid;gap:4px;padding:16px 0;border-bottom:1px solid var(--line)}.pt td{display:block;border:0;padding:0}.pt td:last-child{text-align:left;margin-top:8px}.pt tr.hot{padding:16px 12px;background:var(--pink)}.pt tr.hot td{background:none;padding-left:0!important}}
+</style>
+<section class="band" id="pricing"><div class="wrap">
+<h2>Pricing</h2>
+<p style="margin-top:12px;color:var(--soft);max-width:60ch">Start free. Pay only if the snapshot shows something worth fixing.</p>
+<table class="pt"><thead><tr><th>Package</th><th>Price</th><th>What you get</th><th></th></tr></thead><tbody>
+<tr><td class="n">Free snapshot</td><td class="p">$0</td><td>Five questions, two assistants, one page of results with the date and every question listed.</td><td><a class="btn line" href="#snapshot" data-plan="Free snapshot">Request</a></td></tr>
+<tr class="hot"><td class="n">Full audit</td><td class="p">$297 <small>one time</small></td><td>30+ answers across ChatGPT and Gemini, competitor comparison, wrong-fact list, 10 to 15 ranked fixes and a 20-minute video walkthrough.</td><td><a class="btn" href="#snapshot" data-plan="Full audit">Order audit</a></td></tr>
+<tr><td class="n">Audit and fixes</td><td class="p">$797 <small>one time</small></td><td>Everything in the full audit, plus we rewrite your website FAQ and service pages and update your Google profile.</td><td><a class="btn line" href="#snapshot" data-plan="Audit and fixes">Order</a></td></tr>
+<tr><td class="n">Monthly tracking</td><td class="p">$197 <small>per month</small></td><td>The same questions re-run every month, a change report, and new fixes as the answers shift. Cancel any time.</td><td><a class="btn line" href="#snapshot" data-plan="Monthly tracking">Start</a></td></tr>
+</tbody></table>
+<p class="sample" style="margin-top:16px">Launch prices.</p>
+</div></section>
+
+<style>
+.fm{background:var(--pink)}
+.fg{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,4vw,64px);align-items:start}
+.fg ul{margin:18px 0 0;padding:0;list-style:none;display:grid;gap:10px}
+.fg li{padding-left:22px;position:relative}
+.fg li::before{content:"";position:absolute;left:0;top:.55em;width:10px;height:10px;background:var(--teal)}
+form{background:var(--bg);border:2px solid var(--ink);padding:clamp(18px,3vw,32px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+label{display:grid;gap:6px;font-weight:600;font-size:15px}
+input,select{font:400 16px "Libre Franklin",sans-serif;padding:12px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);border-radius:0;width:100%;min-height:48px}
+.full{grid-column:1/-1}
+.msg{font-weight:600;font-size:15px}.msg:empty{display:none}
+input[aria-invalid=true]{border-color:var(--claret);box-shadow:inset 0 0 0 1px var(--claret)}
+.msg.bad{color:var(--claret)}.msg.ok{color:var(--teal)}
+.hide{display:none}
+@media(max-width:820px){.fg{grid-template-columns:minmax(0,1fr)}form{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="fm band" id="snapshot"><div class="wrap fg">
+<div><h2>Find out what AI says about your practice</h2><ul><li>We reply within two business days.</li><li>You get the results page, not a sales call.</li><li>No card needed for the free snapshot.</li></ul></div>
+<form id="f" novalidate>
+<label for="biz">Practice name<input id="biz" autocomplete="organization"></label>
+<label for="type">Type<select id="type"><option>Dental practice</option><option>Med spa</option><option>Other local business</option></select></label>
+<label for="town">Town<input id="town"></label>
+<label for="web">Website<input id="web" inputmode="url" placeholder="yourpractice.com"></label>
+<label for="em">Your email<input id="em" type="email" autocomplete="email"></label>
+<label for="plan">Interested in<select id="plan"><option>Free snapshot</option><option>Full audit</option><option>Audit and fixes</option><option>Monthly tracking</option></select></label>
+<div class="full msg" id="msg" role="status"></div>
+<div class="full"><button class="btn" type="submit">Send request</button></div>
+</form>
+</div></section>
+
+<style>
+.fq details{border-bottom:1px solid var(--line);padding:16px 0}
+.fq summary{padding-left:2px;font-weight:800;font-size:19px;cursor:pointer;padding:12px 0;min-height:48px}
+.fq details{padding:0}
+.fq p{margin-top:8px;color:var(--soft);max-width:68ch}
+footer{background:var(--ink);color:var(--bg);font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between}
+</style>
+<section class="fq band"><div class="wrap"><h2 style="margin-bottom:12px">Questions owners ask</h2>
+<details open><summary>Is this the same as SEO?</summary><p>It is related but different. Google shows ten links. An AI assistant gives one answer with a few names. We measure whether yours is among them.</p></details>
+<details><summary>Can you promise I will be recommended?</summary><p>No one controls what AI says, and answers change between runs. We show you where you stand, what to fix, and whether it is working month to month.</p></details>
+<details><summary>Why do you ask each question several times?</summary><p>One answer can be luck. Asking six times shows how often you appear, which is a number you can track and improve.</p></details>
+<details><summary>Which businesses is this for?</summary><p>Independent dental practices and med spas first, since patients there ask AI who to book. Other local businesses can request a snapshot too.</p></details>
+<details><summary>Do you need access to my patient information?</summary><p>No. We never ask for patient names, records or lists. The test uses only public information and the questions a stranger would type.</p></details>
+<details><summary>What do I actually do with the results?</summary><p>You get a ranked fix list in plain words, such as correcting your hours on the Google profile or naming your town and insurance plans on the services page. Many fixes take an afternoon. The Audit and fixes plan has us do them with you.</p></details>
+<details><summary>How soon will I see a change?</summary><p>It varies, and we will not guess. Monthly tracking exists so you can see over weeks whether the changes are moving the count.</p></details>
+<details><summary>Is the free snapshot really free?</summary><p>Yes. It is a short version of the test with no card needed. If it shows a problem, the paid plans go deeper. If not, you have lost nothing.</p></details>
+</div></section>
+<footer class="band"><div class="wrap"><div><b>Make the Three</b> · AI search audits for local practices</div><div>Long Island, New York · hello@makethethree.com</div></div></footer>
+
+<script>
+{
+const ENDPOINT = ''; // set to a form-backend URL (for example a Formspree link) once the domain is live
+const $ = id => document.getElementById(id);
+const bars = [['Oakline Dental',24],['Harbor Family Dentistry',19],['Birchwood Dental Group',12],['Meadow Street Dentistry',7],['Your practice',3]];
+$('bars').innerHTML = bars.map(([n,v]) => `<div class="row${n==='Your practice'?' me':''}"><div class="nm">${n}</div><div class="tr"><div class="fl" data-w="${v/30*100}"></div></div><div class="v">${v}</div></div>`).join('');
+const dots = (k,n,c='') => `<span class="dots ${c}">${Array.from({length:n},(_,i)=>`<i class="${i<k?'on':''}"></i>`).join('')}</span>`;
+$('pA').innerHTML = [['ChatGPT',2,15],['Gemini',1,15]].map(([n,k,t])=>`<div class="dr"><span>${n}<br><b>${k} of ${t}</b></span>${dots(k,t,'g5')}</div>`).join('');
+$('pB').innerHTML = [['Best family dentist',2],['Emergency dentist near me',0],['Takes Delta Dental',1],['Invisalign dentist',0],['Dentist for nervous patients',0]].map(([q,k])=>`<div class="dr"><span>${q}</span>${dots(k,6)}</div>`).join('');
+requestAnimationFrame(()=>setTimeout(()=>document.querySelectorAll('.fl').forEach(e=>e.style.width=e.dataset.w+'%'),150));
+document.querySelectorAll('[data-plan]').forEach(b=>b.addEventListener('click',()=>{$('plan').value=b.dataset.plan}));
+$('f').addEventListener('submit', async e => {
+  e.preventDefault();
+  const m = $('msg'); m.className = 'full msg';
+  const bad = (ids, text) => { ids.forEach(k => $(k).setAttribute('aria-invalid','true')); m.textContent = text; m.classList.add('bad'); $(ids[0]).focus(); };
+  ['biz','town','em'].forEach(k => $(k).removeAttribute('aria-invalid'));
+  const miss = ['biz','town'].filter(k => !$(k).value.trim());
+  if (miss.length) { bad(miss, 'Please add your practice name and town.'); return; }
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test($('em').value.trim())) { bad(['em'], 'Please check your email address.'); return; }
+  ['biz','town','em'].forEach(k => $(k).removeAttribute('aria-invalid'));
+  const data = Object.fromEntries(['biz','type','town','web','em','plan'].map(k => [k, $(k).value.trim()]));
+  if (!ENDPOINT) { m.textContent = 'Preview: the form is not connected yet, so nothing was sent. It goes live with the domain.'; m.classList.add('ok'); return; }
+  try { const r = await fetch(ENDPOINT, {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(data)}); if (!r.ok) throw 0; m.textContent = 'Thank you. We will reply within two business days.'; m.classList.add('ok'); e.target.reset(); }
+  catch (_) { m.textContent = 'Something went wrong. Please email hello@makethethree.com.'; m.classList.add('bad'); }
+});
+}
+</script>
+<style>.mcta{display:none}@media(max-width:700px){.mcta{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--bg);border-top:2px solid var(--ink);padding:10px 16px calc(10px + env(safe-area-inset-bottom));justify-content:space-between;align-items:center;gap:12px}.mcta span{font-weight:700;font-size:15px;line-height:1.2}.mcta .btn{white-space:nowrap}body{padding-bottom:72px}}@media print{.mcta{display:none!important}}</style>
+<div class="mcta" id="mcta"><span>Free snapshot.<br>No card needed.</span><a class="btn" href="#snapshot">Start</a></div>
+<script>try{const f=document.getElementById('snapshot'),m=document.getElementById('mcta');new IntersectionObserver(e=>{m.style.display=e[0].isIntersecting?'none':''},{threshold:.2}).observe(f)}catch(e){}</script>
+</body>
+</html>
